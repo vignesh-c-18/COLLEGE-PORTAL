@@ -1,0 +1,910 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FESTO Center of Excellence - Mechatronics Engineering</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            line-height: 1.6;
+            color: #333;
+        }
+
+        /* Header Section */
+    .header-banner {
+        position: relative;
+        height: 400px;
+        background: linear-gradient(135deg, rgba(0, 0, 0, 0.4), rgba(0, 0, 0, 0.4)), url('Assets/FESTO.jpg');
+        background-size: 132% 100%; /* Stretches the image to fill the container fully, ignoring aspect ratio */
+        background-position: center;
+        background-repeat: no-repeat;
+        display: flex;
+        align-items: center; /* Centered alignment for a neat look */
+        justify-content: flex-start;
+        padding-left: 60px;
+        overflow: hidden; /* Prevents any overflow from stretching */
+        border-radius: 10px; /* Adds a subtle rounded corner for a pleasant effect */
+        box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2); /* Soft shadow for depth */
+    }
+
+    .header-image {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 400px;
+        object-fit: cover; /*fills the banner*/
+        object-position: center;
+        z-index: 1;
+        background-size: 100% 100%; /* Matches the banner's full-scale approach */
+        opacity: 0.9; /* Slight transparency for a balanced look with the gradient */
+    }
+
+        .header-title {
+            background-color: rgba(103, 58, 183, 0.95);
+            color: white;
+            padding: 20px 40px;
+            font-size: 36px;
+            font-weight: bold;
+            position: absolute;
+            bottom: 20px;
+            left: 60px;
+            z-index: 2;
+            width: fit-content;
+        }
+
+        /* Main Container */
+        .container {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 0 30px;
+        }
+
+        /* Back Navigation */
+        .back-nav {
+            margin: 20px 0;
+            padding: 10px 0;
+        }
+
+        .back-btn {
+            background: linear-gradient(135deg, #673ab7, #9c27b0);
+            color: white;
+            padding: 12px 25px;
+            border: none;
+            border-radius: 25px;
+            cursor: pointer;
+            font-size: 16px;
+            font-weight: bold;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(103, 58, 183, 0.3);
+        }
+
+        .back-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(103, 58, 183, 0.4);
+        }
+
+        /* Hero Section */
+        .hero-section {
+            margin: 40px 0;
+            text-align: center;
+            background: linear-gradient(135deg, #673ab7, #9c27b0);
+            color: white;
+            padding: 60px 40px;
+            border-radius: 20px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero-section::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('Assets/hero_background.jpg') center/cover;
+            opacity: 0.2;
+            z-index: 1;
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 2;
+        }
+
+        .hero-title {
+            font-size: 48px;
+            font-weight: bold;
+            margin-bottom: 20px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+
+        .hero-subtitle {
+            font-size: 20px;
+            margin-bottom: 30px;
+            opacity: 0.9;
+        }
+
+        .hero-description {
+            font-size: 18px;
+            line-height: 1.8;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        /* Overview Section */
+        .overview-section {
+            margin: 60px 0;
+        }
+
+        .section-title {
+            font-size: 32px;
+            font-weight: bold;
+            color: #333;
+            text-align: center;
+            margin-bottom: 40px;
+            border-bottom: 3px solid #673ab7;
+            padding-bottom: 10px;
+            display: inline-block;
+            width: 100%;
+        }
+
+        .overview-content {
+            background: white;
+            padding: 40px;
+            border-radius: 15px;
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.1);
+            margin-bottom: 40px;
+        }
+
+        .overview-content h4 {
+            color: #673ab7;
+            font-size: 20px;
+            margin-bottom: 15px;
+            border-bottom: 2px solid #e1bee7;
+            padding-bottom: 5px;
+        }
+
+        .overview-content p {
+            font-size: 16px;
+            line-height: 1.8;
+            margin-bottom: 20px;
+            text-align: justify;
+        }
+
+        /* Stations Grid */
+        .stations-section {
+            margin: 60px 0;
+        }
+
+        .stations-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin-top: 40px;
+        }
+
+        .station-card {
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.1);
+            transition: all 0.3s ease;
+            cursor: pointer;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .station-card:hover {
+            transform: translateY(-10px) scale(1.02);
+            box-shadow: 0 15px 40px rgba(103, 58, 183, 0.3);
+        }
+
+        .station-image {
+            background-size: contain;
+            background-position: center;
+            background-repeat: no-repeat;
+            min-height: 200px;
+            width: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .station-content {
+            padding: 25px;
+        }
+
+        .station-title {
+            font-size: 20px;
+            font-weight: bold;
+            color: #333;
+            margin-bottom: 10px;
+        }
+
+        .station-description {
+            font-size: 14px;
+            color: #666;
+            line-height: 1.6;
+        }
+
+        /* Learning Outcomes Section */
+        .learning-section {
+            margin: 60px 0;
+            background: linear-gradient(135deg, #f8f9fa, #e3f2fd);
+            padding: 50px 40px;
+            border-radius: 20px;
+        }
+
+        .learning-content {
+            max-width: 800px;
+            margin: 0 auto;
+            text-align: center;
+        }
+
+        .learning-content h4 {
+            color: #673ab7;
+            font-size: 24px;
+            margin-bottom: 20px;
+        }
+
+        .learning-content p {
+            font-size: 16px;
+            line-height: 1.8;
+            color: #555;
+            text-align: justify;
+        }
+
+        /* Modal Styles */
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 1000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.8);
+            animation: fadeIn 0.3s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        .modal-content {
+            background-color: white;
+            margin: 5% auto;
+            padding: 20px;
+            border-radius: 15px;
+            width: 90%;
+            max-width: 700px;
+            max-height: 80vh;
+            overflow-y: auto;
+            position: relative;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+        }
+
+        .modal-header {
+            background: linear-gradient(135deg, #673ab7, #9c27b0);
+            color: white;
+            padding: 15px 20px;
+            border-radius: 10px 10px 0 0;
+            text-align: center;
+            font-size: 24px;
+            font-weight: bold;
+            margin: -20px -20px 20px -20px;
+        }
+
+        .close {
+            color: white;
+            position: absolute;
+            top: 10px;
+            right: 20px;
+            font-size: 28px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        .close:hover {
+            opacity: 0.7;
+        }
+
+        .modal-body {
+            padding: 0 20px 20px 20px;
+        }
+
+        .modal-body h4 {
+            color: #673ab7;
+            font-size: 18px;
+            margin-bottom: 15px;
+            border-bottom: 2px solid #d1c4e9;
+            padding-bottom: 5px;
+        }
+
+        .modal-body p {
+            margin-bottom: 15px;
+            line-height: 1.6;
+        }
+
+        .modal-specs ul {
+            list-style-type: disc;
+            padding-left: 20px;
+            font-size: 14px;
+            color: #555;
+            margin-bottom: 10px;
+        }
+
+        .modal-image img {
+            width: 100%;
+            height: auto;
+            max-height: 300px; /* Ensures image fits within modal while maintaining aspect ratio */
+            object-fit: contain; /* Ensures the entire image is visible, maintaining proportions */
+            display: block;
+            margin-bottom: 20px;
+        }
+
+        /* Mobile Responsive Design */
+        @media (max-width: 1024px) {
+            .stations-grid {
+                grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+                gap: 25px;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .header-banner {
+                height: 400px;
+                padding-left: 20px;
+            }
+
+            .header-title {
+                font-size: 28px;
+                padding: 15px 25px;
+                left: 20px;
+                bottom: 15px;
+                max-width: calc(100% - 40px);
+                word-wrap: break-word;
+            }
+
+            .container {
+                padding: 0 20px;
+            }
+
+            .hero-section {
+                padding: 40px 20px;
+                margin: 20px 0;
+            }
+
+            .hero-title {
+                font-size: 36px;
+                margin-bottom: 15px;
+            }
+
+            .hero-subtitle {
+                font-size: 18px;
+                margin-bottom: 20px;
+            }
+
+            .hero-description {
+                font-size: 16px;
+                line-height: 1.6;
+            }
+
+            .overview-section {
+                margin: 40px 0;
+            }
+
+            .section-title {
+                font-size: 28px;
+                margin-bottom: 25px;
+            }
+
+            .overview-content {
+                padding: 25px 20px;
+                margin-bottom: 25px;
+            }
+
+            .overview-content h4 {
+                font-size: 18px;
+            }
+
+            .overview-content p {
+                font-size: 15px;
+                line-height: 1.7;
+            }
+
+            .stations-grid {
+                grid-template-columns: 1fr;
+                gap: 20px;
+                margin-top: 25px;
+            }
+
+            .station-card {
+                margin-bottom: 10px;
+            }
+
+            .station-image {
+                min-height: 180px;
+            }
+
+            .station-content {
+                padding: 20px;
+            }
+
+            .station-title {
+                font-size: 18px;
+            }
+
+            .station-description {
+                font-size: 13px;
+            }
+
+            .learning-section {
+                padding: 30px 20px;
+                margin: 40px 0;
+            }
+
+            .learning-content h4 {
+                font-size: 20px;
+            }
+
+            .learning-content p {
+                font-size: 15px;
+                line-height: 1.6;
+            }
+
+            .modal-content {
+                width: 95%;
+                max-width: 600px;
+                margin: 2% auto;
+            }
+
+            .modal-image img {
+                max-height: 200px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .header-banner {
+                height: 300px;
+                padding-left: 15px;
+            }
+
+            .header-title {
+                font-size: 24px;
+                padding: 12px 20px;
+                left: 15px;
+                bottom: 10px;
+            }
+
+            .container {
+                padding: 0 15px;
+            }
+
+            .hero-section {
+                padding: 30px 15px;
+            }
+
+            .hero-title {
+                font-size: 28px;
+            }
+
+            .hero-subtitle {
+                font-size: 16px;
+            }
+
+            .hero-description {
+                font-size: 14px;
+            }
+
+            .section-title {
+                font-size: 24px;
+            }
+
+            .overview-content {
+                padding: 20px 15px;
+            }
+
+            .overview-content h4 {
+                font-size: 16px;
+            }
+
+            .overview-content p {
+                font-size: 14px;
+            }
+
+            .station-image {
+                min-height: 150px;
+            }
+
+            .station-content {
+                padding: 15px;
+            }
+
+            .station-title {
+                font-size: 16px;
+            }
+
+            .station-description {
+                font-size: 12px;
+            }
+
+            .learning-section {
+                padding: 25px 15px;
+            }
+
+            .learning-content h4 {
+                font-size: 18px;
+            }
+
+            .learning-content p {
+                font-size: 14px;
+            }
+
+            .modal-content {
+                width: 90%;
+                max-width: 450px;
+                margin: 5% auto;
+                padding: 15px;
+            }
+
+            .modal-header {
+                font-size: 20px;
+                padding: 10px 15px;
+                margin: -15px -15px 15px -15px;
+            }
+
+            .close {
+                top: 5px;
+                right: 15px;
+                font-size: 24px;
+            }
+
+            .modal-body h4 {
+                font-size: 16px;
+            }
+
+            .modal-body p {
+                font-size: 13px;
+            }
+
+            .modal-specs ul {
+                font-size: 12px;
+            }
+
+            .modal-image img {
+                max-height: 150px;
+            }
+        }
+
+        @media (max-width: 360px) {
+            .header-title {
+                font-size: 20px;
+                padding: 10px 15px;
+            }
+
+            .hero-title {
+                font-size: 24px;
+            }
+
+            .section-title {
+                font-size: 20px;
+            }
+
+            .station-image {
+                min-height: 120px;
+            }
+        }
+
+        @media (hover: none) and (pointer: coarse) {
+            .station-card:hover {
+                transform: none;
+                box-shadow: 0 8px 25px rgba(0, 0, 0, 0.1);
+            }
+
+            .station-card:active {
+                transform: translateY(-2px) scale(0.98);
+            }
+            .back-btn:hover {
+                transform: none;
+            }
+
+            .back-btn:active {
+                transform: translateY(0);
+                background: linear-gradient(135deg, #5e35b1, #8e24aa);
+            }
+        }
+
+        @media (-webkit-min-device-pixel-ratio: 2), (min-resolution: 192dpi) {
+            .header-banner {
+                background-image: linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.6)), url('Assets/FESTO.jpg');
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header Banner -->
+    <div class="header-banner">
+        <div class="header-title">FESTO Center of Excellence</div>
+    </div>
+
+    <!-- Main Container -->
+    <div class="container">
+        <!-- Overview Section -->
+        <div class="overview-section">
+            <h2 class="section-title">Overview</h2>
+            <div class="overview-content">
+                <h4>About FESTO Center of Excellence</h4>
+                <p>
+                    The FESTO Center of Excellence is a state-of-the-art facility designed to provide hands-on experience 
+                    with industrial automation systems. This center bridges the gap between theoretical knowledge and 
+                    practical industrial applications, enabling students to understand real-world manufacturing processes 
+                    and Industry 4.0 concepts.
+                </p>
+                <p>
+                    Our facility features complete production line stations that simulate actual industrial environments, 
+                    allowing students to gain practical experience in pneumatic and hydraulic systems, PLC programming, 
+                    sensor integration, and complete factory automation solutions.
+                </p>
+            </div>
+        </div>
+
+        <!-- Stations Section -->
+        <div class="stations-section">
+            <h2 class="section-title">Key Features & Stations</h2>
+            <div class="stations-grid">
+                <div class="station-card" onclick="openModal('pneumaticTrainer', 'Pneumatic Trainer Kit', 'The Pneumatic Trainer Kit is an educational system for learning pneumatic control and automation techniques. It provides hands-on experience with pneumatic circuits and actuators, ideal for foundational automation training.', '<ul><li>Features multiple pneumatic actuators for versatile training</li><li>Includes pressure regulators and valves for precise control</li><li>Supports manual and automated operation modes</li><li>Power: 24 V DC, low energy consumption</li><li>Compressed air: 6 bar, industry-standard</li><li>Includes training modules for circuit design</li></ul>', 'Assets/PneumaticTrainer.webp')">
+                    <div class="station-image" style="background-image: url('Assets/PneumaticTrainer.webp');"></div>
+                    <div class="station-content">
+                        <h3 class="station-title">Pneumatic Trainer Kit</h3>
+                        <p class="station-description">
+                            Educational system for learning pneumatic control and automation techniques.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="station-card" onclick="openModal('hydraulicTrainer', 'Hydraulic Trainer Kit', 'The Hydraulic Trainer Kit is designed for mastering hydraulic circuits and control systems. It provides hands-on training in hydraulic system design and operation, ideal for advanced automation education.', '<ul><li>Includes hydraulic pumps and cylinders for robust training</li><li>Features pressure and flow control for precise operation</li><li>Supports PLC integration for automated control</li><li>Power: 24 V DC, energy-efficient</li><li>Hydraulic pressure: 50 bar, industry-standard</li><li>Includes training modules for hydraulic circuit design</li></ul>', 'Assets/hydralic_trainer_kit.jpg')">
+                    <div class="station-image" style="background-image: url('Assets/hydralic_trainer_kit.jpg');"></div>
+                    <div class="station-content">
+                        <h3 class="station-title">Hydraulic Trainer Kit</h3>
+                        <p class="station-description">
+                            Training system for mastering hydraulic circuits and control systems.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="station-card" onclick="openModal('distribution', 'Distribution Station', 'The Distribution Station is designed to automate material handling for industrial production lines, ensuring efficient supply chain management. It handles the separation and transport of workpieces with precision, utilizing advanced pneumatic systems and sensors for seamless operation. Ideal for training in automation and logistics.', '<ul><li>Separates workpieces from stack magazine</li><li>Transports via conveyor belt with high reliability</li><li>Features vacuum suction cup and double-acting cylinder for precise handling</li><li>Inductive sensors for accurate position detection</li><li>Through-beam sensor for real-time filling level monitoring</li><li>Power: 24 V DC, low energy consumption</li><li>Compressed air: 6 bar, optimized for industrial applications</li><li>Supports integration with Industry 4.0 systems</li></ul>', 'Assets/MPS_Distribution.jpg')">
+                    <div class="station-image" style="background-image: url('Assets/MPS_Distribution.jpg');"></div>
+                    <div class="station-content">
+                        <h3 class="station-title">Distribution Station</h3>
+                        <p class="station-description">
+                            Advanced material distribution and supply systems for automated production lines.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="station-card" onclick="openModal('measuring', 'Measuring Station', 'The Measuring Station provides precision measurement and quality control for industrial applications, ensuring compliance with strict standards. It uses advanced sensor technology to measure workpiece dimensions and reject non-compliant parts, making it essential for quality assurance training.', '<ul><li>Measures workpiece height with high precision (±0.1 mm accuracy)</li><li>Rejects non-compliant workpieces automatically</li><li>Uses optical SOEG sensor (pre-10/2018) or SOEL laser sensor (post-10/2018) for enhanced accuracy</li><li>PLC integration for real-time quality control and data logging</li><li>Power: 24 V DC, energy-efficient design</li><li>Supports automated feedback loops for process optimization</li></ul>', 'Assets/MPS_Measuring.jpg')">
+                    <div class="station-image" style="background-image: url('Assets/MPS_Measuring.jpg');"></div>
+                    <div class="station-content">
+                        <h3 class="station-title">Measuring Station</h3>
+                        <p class="station-description">
+                            Precision measurement and quality control systems for industrial applications.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="station-card" onclick="openModal('handling', 'Handling Station', 'The Handling Station automates material transfer with pneumatic and servo-driven components, designed for high-speed and reliable operation. It facilitates training in robotic handling and system integration, simulating real-world industrial scenarios.', '<ul><li>Pneumatic gripper for secure material transfer</li><li>Lifting cylinder for smooth vertical movement</li><li>Light barrier for accurate workpiece detection</li><li>PLC communication with adjacent stations for seamless workflow</li><li>Power: 24 V DC, optimized for continuous operation</li><li>Supports high-speed handling up to 60 cycles per minute</li></ul>', 'Assets/MPS_Handling.jpg')">
+                    <div class="station-image" style="background-image: url('Assets/MPS_Handling.jpg');"></div>
+                    <div class="station-content">
+                        <h3 class="station-title">Handling Station</h3>
+                        <p class="station-description">
+                            Automated material handling systems with pneumatic and servo-driven components.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="station-card" onclick="openModal('sorting', 'Sorting Station', 'The Sorting Station uses intelligent sensor technology to classify and sort workpieces based on specific criteria, such as borehole depth. It is ideal for training in automation logic and sensor-based sorting systems, with applications in smart manufacturing.', '<ul><li>Sorts workpieces by borehole depth with high accuracy</li><li>Two material flow outputs for efficient sorting</li><li>Advanced sensors for precise classification</li><li>PLC-controlled sorting logic for customizable operations</li><li>Power: 24 V DC, low power consumption</li><li>Supports real-time data processing for Industry 4.0</li></ul>', 'Assets/MPS_Separation.jpg')">
+                    <div class="station-image" style="background-image: url('Assets/MPS_Separation.jpg');"></div>
+                    <div class="station-content">
+                        <h3 class="station-title">Sorting Station</h3>
+                        <p class="station-description">
+                            Intelligent sorting and classification systems with advanced sensor technology.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="station-card" onclick="openModal('robot', 'Robot Station', 'The Robot Station features a 6-axis industrial robot for advanced automation tasks, including assembly and material handling. It is designed to train students in robotic programming and integration within modern manufacturing systems.', '<ul><li>6-axis industrial robot for flexible assembly tasks</li><li>Automated workpiece handling with high precision</li><li>Integrated with MPS system for seamless operation</li><li>Power: 24 V DC, energy-efficient</li><li>Supports Industry 4.0 protocols for smart factory integration</li><li>Programmable via standard robotic interfaces</li></ul>', 'Assets/MPS_Robot.jpg')">
+                    <div class="station-image" style="background-image: url('Assets/MPS_Robot.jpg');"></div>
+                    <div class="station-content">
+                        <h3 class="station-title">Robot Station</h3>
+                        <p class="station-description">
+                            Industrial robotics and automation systems for manufacturing applications.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="station-card" onclick="openModal('packing', 'Packing Station', 'The Packing Station automates packaging processes with integrated quality control, ensuring efficient and error-free operations. It is designed for training in automated packaging systems and quality verification techniques.', '<ul><li>Automates packaging with real-time quality checks</li><li>Pneumatic actuators for reliable handling</li><li>Integrated sensors for verification of package integrity</li><li>PLC integration for automated control</li><li>Power: 24 V DC, optimized for high throughput</li><li>Supports up to 50 packages per minute</li></ul>', 'Assets/MPS_packing.jpg')">
+                    <div class="station-image" style="background-image: url('Assets/MPS_packing.jpg');"></div>
+                    <div class="station-content">
+                        <h3 class="station-title">Packing Station</h3>
+                        <p class="station-description">
+                            Automated packaging solutions with integrated quality control systems.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="station-card" onclick="openModal('storing', 'Storing Station', 'The Storing Station provides advanced warehouse automation for efficient storage and retrieval of workpieces. It is ideal for training in automated storage systems and logistics management within smart factories.', '<ul><li>Stores up to 48 workpieces or boxes with high density</li><li>Automated receiving and dispatch for streamlined operations</li><li>PLC-controlled storage management for real-time tracking</li><li>Power: 24 V DC, energy-efficient design</li><li>Supports automated retrieval with high accuracy</li><li>Integrates with warehouse management systems</li></ul>', 'Assets/MPS_storage.jpg')">
+                    <div class="station-image" style="background-image: url('Assets/MPS_storage.jpg');"></div>
+                    <div class="station-content">
+                        <h3 class="station-title">Storing Station</h3>
+                        <p class="station-description">
+                            Advanced warehouse automation and storage management systems.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="station-card" onclick="openModal('process1', 'Process Control 1', 'The Process Control 1 Station introduces students to basic process control systems, featuring PLC integration and HMI interfaces. It is designed for foundational training in automation and control system design.', '<ul><li>PLC-based process control for reliable operation</li><li>HMI for intuitive operator interface</li><li>Analog and digital sensors for process monitoring</li><li>Power: 24 V DC, low energy consumption</li><li>Basic automation training for beginners</li><li>Supports real-time process adjustments</li></ul>', 'Assets/Process Control.jpg')">
+                    <div class="station-image" style="background-image: url('Assets/Process Control.jpg');"></div>
+                    <div class="station-content">
+                        <h3 class="station-title">Process Control 1</h3>
+                        <p class="station-description">
+                            Basic process control systems with PLC integration and HMI interfaces.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="station-card" onclick="openModal('process2', 'Process Control 2', 'The Process Control 2 Station offers advanced process control training with SCADA integration, enabling real-time monitoring and control. It is ideal for advanced automation and data visualization training.', '<ul><li>SCADA system integration for comprehensive monitoring</li><li>Advanced process monitoring with high accuracy</li><li>PLC with network communication for remote access</li><li>Power: 24 V DC, optimized for continuous operation</li><li>Real-time data visualization for process optimization</li><li>Supports complex automation scenarios</li></ul>', 'Assets/Process Control.jpg')">
+                    <div class="station-image" style="background-image: url('Assets/Process Control.jpg');"></div>
+                    <div class="station-content">
+                        <h3 class="station-title">Process Control 2</h3>
+                        <p class="station-description">
+                            Advanced process control applications with SCADA integration.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="station-card" onclick="openModal('modelling', 'Modelling Station', 'The Modelling Station provides a simulation environment for process optimization and system modeling. It is designed for training in digital twins and Industry 4.0 simulation techniques.', '<ul><li>Simulation software integration for virtual testing</li><li>Process modeling tools for system design</li><li>PLC-compatible interface for real-world integration</li><li>Power: 24 V DC, energy-efficient</li><li>Supports Industry 4.0 simulations for smart manufacturing</li><li>Allows testing of multiple process scenarios</li></ul>', 'Assets/MPS_Modelling.jpg')">
+                    <div class="station-image" style="background-image: url('Assets/MPS_Modelling.jpg');"></div>
+                    <div class="station-content">
+                        <h3 class="station-title">Modelling Station</h3>
+                        <p class="station-description">
+                            System modeling and simulation environment for process optimization.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="station-card" onclick="openModal('bottling', 'Bottling Station', 'The Bottling Station automates high-speed bottle filling and capping with integrated quality assurance, ideal for training in high-throughput production systems. It ensures precision and reliability in automated bottling processes.', '<ul><li>Automates bottle filling and capping with high precision</li><li>Integrated sensors for level and cap detection</li><li>PLC-controlled operation for seamless automation</li><li>Power: 24 V DC, energy-efficient</li><li>Compressed air: 6 bar, optimized for high-speed operation</li><li>Supports up to 100 bottles per minute with minimal errors</li></ul>', 'Assets/Bottling.jpg')">
+                    <div class="station-image" style="background-image: url('Assets/Bottling.jpg');"></div>
+                    <div class="station-content">
+                        <h3 class="station-title">Bottling Station</h3>
+                        <p class="station-description">
+                            Automated bottling system for high-speed production lines with quality assurance.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="station-card" onclick="openModal('texsonicRobot', 'Texsonic Robot', 'The Texsonic Robot is an advanced 6-axis robotic arm designed for precision tasks in industrial automation. It supports complex operations and is ideal for training in robotic programming and system integration.', '<ul><li>6-axis robotic arm with high precision (±0.05 mm accuracy)</li><li>Supports multiple end-effector configurations for flexibility</li><li>Integrated with PLC systems for seamless automation</li><li>Power: 24 V DC, energy-efficient</li><li>Maximum reach: 900 mm, suitable for various tasks</li><li>Programmable for custom automation sequences</li></ul>', 'Assets/TexsonicRobot.jpg')">
+                    <div class="station-image" style="background-image: url('Assets/TexsonicRobot.jpg');"></div>
+                    <div class="station-content">
+                        <h3 class="station-title">Texsonic Robot</h3>
+                        <p class="station-description">
+                            Advanced robotic arm for precision tasks in industrial automation.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal -->
+    <div id="myModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <span class="close" onclick="closeModal()">&times;</span>
+                <span id="modal-title"></span>
+            </div>
+            <div class="modal-body">
+                <div id="modal-image" class="modal-image"></div>
+                <h4>Station Details</h4>
+                <p id="modal-description"></p>
+                <h4>Specifications</h4>
+                <div id="modal-specs" class="modal-specs"></div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function openModal(id, title, description, specs, imageUrl) {
+            const modal = document.getElementById('myModal');
+            const modalTitle = document.getElementById('modal-title');
+            const modalDescription = document.getElementById('modal-description');
+            const modalSpecs = document.getElementById('modal-specs');
+            const modalImage = document.getElementById('modal-image');
+
+            modalTitle.textContent = title;
+            modalDescription.textContent = description;
+            modalSpecs.innerHTML = specs;
+            // Clear previous image and set new image
+            modalImage.innerHTML = `<img src="${imageUrl}" alt="${title} Image">`;
+
+            modal.style.display = 'block';
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeModal() {
+            const modal = document.getElementById('myModal');
+            modal.style.display = 'none';
+            document.body.style.overflow = 'auto';
+        }
+
+        window.addEventListener('click', function(event) {
+            if (event.target.classList.contains('modal')) {
+                closeModal();
+            }
+        });
+
+        document.addEventListener('keydown', function(event) {
+            if (event.key === 'Escape') {
+                closeModal();
+            }
+        });
+
+        document.addEventListener('DOMContentLoaded', function() {
+            document.body.style.opacity = '0';
+            setTimeout(() => {
+                document.body.style.transition = 'opacity 0.5s ease';
+                document.body.style.opacity = '1';
+            }, 100);
+
+            document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+                anchor.addEventListener('click', function (e) {
+                    e.preventDefault();
+                    const target = document.querySelector(this.getAttribute('href'));
+                    if (target) {
+                        target.scrollIntoView({
+                            behavior: 'smooth'
+                        });
+                    }
+                });
+            });
+        });
+
+        window.addEventListener('resize', function() {
+            if (document.getElementById('myModal').style.display === 'block') {
+                setTimeout(() => {
+                    closeModal();
+                }, 100);
+            }
+        });
+
+        let startY = 0;
+        let endY = 0;
+
+        document.getElementById('myModal').addEventListener('touchstart', function(e) {
+            startY = e.touches[0].clientY;
+        });
+
+        document.getElementById('myModal').addEventListener('touchend', function(e) {
+            endY = e.changedTouches[0].clientY;
+            const diff = startY - endY;
+            
+            if (Math.abs(diff) > 100) {
+                closeModal();
+            }
+        });
+    </script>
+</body>
+</html>

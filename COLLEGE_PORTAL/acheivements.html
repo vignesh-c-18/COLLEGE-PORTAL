@@ -1,0 +1,1044 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Achievements - Mechatronics Engineering</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background-color: #f8f9fa;
+        }
+
+        /* Header Section */
+        .header-banner {
+            position: relative;
+            height: 300px;
+            background: linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.6)),
+                        url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 300"><rect fill="%23333" width="1200" height="300"/><g fill="%23666"><circle cx="200" cy="100" r="50" opacity="0.3"/><circle cx="400" cy="150" r="30" opacity="0.4"/><circle cx="600" cy="80" r="40" opacity="0.3"/><circle cx="800" cy="200" r="35" opacity="0.4"/><circle cx="1000" cy="120" r="45" opacity="0.3"/></g></svg>');
+            background-size: cover;
+            background-position: center;
+            display: flex;
+            align-items: center;
+            justify-content: flex-start;
+            padding-left: 60px;
+        }
+
+        .header-title {
+            background-color: rgba(103, 58, 183, 0.95);
+            color: white;
+            padding: 20px 40px;
+            font-size: 36px;
+            font-weight: bold;
+            margin-left: 30px;
+        }
+
+        /* Main Container */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        /* Year Selection Section */
+        .year-selection {
+            background: white;
+            border-radius: 10px;
+            padding: 30px;
+            margin: 40px 0;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            text-align: center;
+        }
+
+        .year-selection h2 {
+            color: #673ab7;
+            font-size: 32px;
+            margin-bottom: 20px;
+            border-bottom: 3px solid #673ab7;
+            padding-bottom: 10px;
+            display: inline-block;
+        }
+
+        .dropdown-container {
+            margin: 20px 0;
+        }
+
+        .year-dropdown {
+            padding: 15px 25px;
+            font-size: 18px;
+            border: 2px solid #673ab7;
+            border-radius: 25px;
+            background: white;
+            color: #333;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            min-width: 200px;
+        }
+
+        .year-dropdown:hover {
+            background: #673ab7;
+            color: white;
+        }
+
+        .year-dropdown:focus {
+            outline: none;
+            box-shadow: 0 0 0 3px rgba(103, 58, 183, 0.3);
+        }
+
+        /* Cards Container */
+        .cards-container {
+            display: none;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 25px;
+            margin: 40px 0;
+            animation: fadeIn 0.5s ease-in-out;
+        }
+
+        .cards-container.show {
+            display: grid;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Event Card */
+        .event-card {
+            background: white;
+            border-radius: 15px;
+            padding: 30px 25px;
+            text-align: center;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.1);
+            transition: all 0.3s ease;
+            border: 2px solid #e0e0e0;
+            position: relative;
+            overflow: hidden;
+            min-height: 200px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            cursor: pointer;
+        }
+
+        .event-card:before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 4px;
+            background: linear-gradient(45deg, #673ab7, #9c27b0);
+        }
+
+        .event-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 40px rgba(103, 58, 183, 0.2);
+            border-color: #673ab7;
+        }
+
+        .event-name {
+            font-size: 24px;
+            font-weight: bold;
+            color: #333;
+            margin-bottom: 15px;
+        }
+
+        .event-date {
+            font-size: 16px;
+            color: #666;
+            margin-bottom: 10px;
+        }
+
+        .event-position {
+            font-size: 18px;
+            color: #673ab7;
+            font-weight: 600;
+            margin-bottom: 10px;
+        }
+
+        /* Modal Styles */
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 1000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.8);
+            animation: fadeIn 0.3s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        .modal-content {
+            background-color: white;
+            margin: 5% auto;
+            padding: 0;
+            border-radius: 15px;
+            width: 90%;
+            max-width: 800px;
+            max-height: 90vh;
+            overflow-y: auto;
+            animation: slideIn 0.3s ease;
+        }
+
+        @keyframes slideIn {
+            from { transform: translateY(-50px); opacity: 0; }
+            to { transform: translateY(0); opacity: 1; }
+        }
+
+        .modal-header {
+            background: linear-gradient(135deg, #673ab7, #9c27b0);
+            color: white;
+            padding: 20px 30px;
+            border-radius: 15px 15px 0 0;
+            position: relative;
+        }
+
+        .modal-title {
+            font-size: 24px;
+            font-weight: bold;
+            margin: 0;
+        }
+
+        .close {
+            color: white;
+            float: right;
+            font-size: 28px;
+            font-weight: bold;
+            cursor: pointer;
+            position: absolute;
+            right: 20px;
+            top: 15px;
+        }
+
+        .close:hover {
+            opacity: 0.7;
+        }
+
+        .modal-body {
+            padding: 30px;
+        }
+
+        .modal-body h4 {
+            color: #673ab7;
+            font-size: 18px;
+            margin-bottom: 15px;
+            border-bottom: 2px solid #d1c4e9;
+            padding-bottom: 5px;
+        }
+
+        .modal-body p {
+            margin-bottom: 20px;
+            line-height: 1.8;
+        }
+
+        .team-list {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 20px;
+            margin: 20px 0;
+        }
+
+        .team-item {
+            background: #f8f9fa;
+            padding: 20px;
+            border-radius: 8px;
+            border-left: 4px solid #673ab7;
+            transition: transform 0.2s ease;
+        }
+
+        .team-item:hover {
+            transform: translateX(5px);
+            background: #ede7f6;
+        }
+
+        .team-name {
+            font-weight: bold;
+            font-size: 16px;
+            margin-bottom: 10px;
+        }
+
+        .team-students {
+            font-size: 14px;
+            color: #555;
+            margin-bottom: 5px;
+        }
+
+        .team-status {
+            font-size: 14px;
+            color: #333;
+            margin-bottom: 5px;
+        }
+
+        .team-prize {
+            font-size: 14px;
+            color: #333;
+            margin-bottom: 10px;
+        }
+
+        .team-image {
+            width: 100%;
+            max-height: 200px;
+            object-fit: cover;
+            border-radius: 8px;
+        }
+
+        /* Loading State */
+        .loading {
+            text-align: center;
+            padding: 50px;
+            color: #666;
+            font-size: 18px;
+        }
+
+        .loading::after {
+            content: '';
+            display: inline-block;
+            width: 20px;
+            height: 20px;
+            margin-left: 10px;
+            border: 2px solid #673ab7;
+            border-top: 2px solid transparent;
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+        }
+
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+
+        /* Statistics Section */
+        .stats-section {
+            background: white;
+            border-radius: 15px;
+            padding: 30px;
+            margin: 30px 0;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            display: none;
+        }
+
+        .stats-section.show {
+            display: block;
+            animation: slideUp 0.5s ease-out;
+        }
+
+        @keyframes slideUp {
+            from { transform: translateY(30px); opacity: 0; }
+            to { transform: translateY(0); opacity: 1; }
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            text-align: center;
+        }
+
+        .stat-item {
+            padding: 20px;
+            border-radius: 10px;
+            background: linear-gradient(135deg, #673ab7, #9c27b0);
+            color: white;
+        }
+
+        .stat-number {
+            font-size: 36px;
+            font-weight: bold;
+            margin-bottom: 5px;
+        }
+
+        .stat-label {
+            font-size: 14px;
+            opacity: 0.9;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .header-title {
+                font-size: 28px;
+                padding: 15px 25px;
+            }
+
+            .cards-container {
+                grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+                gap: 20px;
+            }
+
+            .event-card {
+                padding: 25px 20px;
+                min-height: 180px;
+            }
+
+            .year-selection {
+                padding: 20px;
+            }
+
+            .year-selection h2 {
+                font-size: 28px;
+            }
+
+            .stats-grid {
+                grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            }
+
+            .modal-content {
+                width: 95%;
+                margin: 2% auto;
+            }
+
+            .modal-body {
+                padding: 20px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .cards-container {
+                grid-template-columns: 1fr;
+            }
+
+            .year-dropdown {
+                min-width: 150px;
+                font-size: 16px;
+            }
+
+            .event-name {
+                font-size: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header Banner -->
+    <div class="header-banner">
+        <div class="header-title">Student Achievements</div>
+    </div>
+
+    <div class="container">
+        <!-- Year Selection -->
+        <div class="year-selection">
+            <h2>View Achievements by Year</h2>
+            <div class="dropdown-container">
+                <select class="year-dropdown" id="yearDropdown" onchange="loadAchievements()">
+                    <option value="">Select Year</option>
+                    <option value="2024">2024</option>
+                    <option value="2025" selected>2025</option>
+                </select>
+            </div>
+        </div>
+
+        <!-- Statistics Section -->
+        <div class="stats-section" id="statsSection">
+            <div class="stats-grid" id="statsGrid">
+                <!-- Stats will be populated here -->
+            </div>
+        </div>
+
+        <!-- Loading State -->
+        <div class="loading" id="loading" style="display: none;">
+            Loading achievements data...
+        </div>
+
+        <!-- Cards Container -->
+        <div class="cards-container" id="cardsContainer">
+            <!-- Cards will be populated here -->
+        </div>
+    </div>
+
+    <!-- Modals will be dynamically added here via JS -->
+
+    <script>
+        // Achievements data based on provided documents
+        const achievementsData = {
+            2024: [
+                {
+                id: "robotex-2024",
+                name: "Robotex India National Championship",
+                date: "November 8, 2024",
+                position: "Winner",
+                details: {
+                    teams: [
+                    {
+                        name: "Team Megavolt",
+                        students: "Nithish Kumar R, Gowtham M",
+                        status: "1st Prize - Entrepreneurship Challenge",
+                        prize: "₹50,000 Cash Prize",
+                        image: "https://via.placeholder.com/400x300?text=Robotex+2024"
+                    }
+                    ]
+                }
+                },
+                {
+                id: "arduinohackathon-2024",
+                name: "Arduino Hackathon 2024",
+                date: "October 5, 2024",
+                position: "Winner & Runner-up",
+                details: {
+                    teams: [
+                    {
+                        name: "Team Robotics and Automation",
+                        students: "Unnamed Team Members",
+                        status: "1st Prize - Maze Solver",
+                        prize: "Cash Prize",
+                        image: "https://via.placeholder.com/400x300?text=Arduino+Hackathon+2024"
+                    },
+                    {
+                        name: "Team Robotics and Automation",
+                        students: "Unnamed Team Members",
+                        status: "2nd Prize - Arduino Hackathon",
+                        prize: "Cash Prize",
+                        image: "https://via.placeholder.com/400x300?text=Arduino+Hackathon+2024"
+                    },
+                    {
+                        name: "Team Robotics and Automation",
+                        students: "Unnamed Team Members",
+                        status: "3rd Prize - Arduino Hackathon",
+                        prize: "Cash Prize",
+                        image: "https://via.placeholder.com/400x300?text=Arduino+Hackathon+2024"
+                    }
+                    ]
+                }
+                },
+                {
+                id: "janatics-2024",
+                name: "Janatics Automation Skill Challenge 2024",
+                date: "September 18-20, 2024",
+                position: "Special Category Award",
+                details: {
+                    teams: [
+                    {
+                        name: "Team Robotics and Automation",
+                        students: "Hrithik J R (7376211MC115)",
+                        status: "Special Category Award - CAD Design",
+                        prize: "Award",
+                        image: "https://via.placeholder.com/400x300?text=Janatics+2024"
+                    },
+                    {
+                        name: "Team Robotics and Automation",
+                        students: "Gowrishangar I R (7376221MC503)",
+                        status: "Special Category Award - Innovative Design",
+                        prize: "Award",
+                        image: "https://via.placeholder.com/400x300?text=Janatics+2024"
+                    }
+                    ]
+                }
+                },
+                {
+                id: "robocon-2024",
+                name: "DD Robocon India 2024",
+                date: "July 14, 2024",
+                position: "Participated",
+                details: {
+                    teams: [
+                    {
+                        name: "Team Godwit",
+                        students: "Unnamed Team Members",
+                        status: "Shortlisted for Round 2, Draw vs NITK",
+                        prize: "N/A",
+                        image: "https://via.placeholder.com/400x300?text=Robocon+2024"
+                    },
+                    {
+                        name: "DOT Robotics",
+                        students: "Unnamed Team Members",
+                        status: "Shortlisted for Round 2, Score 99/100",
+                        prize: "N/A",
+                        image: "https://via.placeholder.com/400x300?text=Robocon+2024"
+                    }
+                    ]
+                }
+                },
+                {
+                id: "intec-2024",
+                name: "CODISSIA INTEC 2024",
+                date: "June 16, 2024",
+                position: "Participated",
+                details: {
+                    teams: [
+                    {
+                        name: "Team Robotics and Automation",
+                        students: "Unnamed Team Members",
+                        status: "Showcased Innovative Products",
+                        prize: "N/A",
+                        image: "https://via.placeholder.com/400x300?text=INTEC+2024"
+                    }
+                    ]
+                }
+                },
+                {
+                id: "amr-2024",
+                name: "Autonomous Mobile Robot Development",
+                date: "July 9, 2024",
+                position: "Participated",
+                details: {
+                    teams: [
+                    {
+                        name: "Team Robotics and Automation",
+                        students: "Unnamed Team Members",
+                        status: "Product Development",
+                        prize: "N/A",
+                        image: "https://via.placeholder.com/400x300?text=AMR+2024"
+                    }
+                    ]
+                }
+                },
+                {
+                id: "shaastra-2024",
+                name: "Shaastra 2025 Tech & Innovation Fair",
+                date: "February 10, 2024",
+                position: "4th Place",
+                details: {
+                    teams: [
+                    {
+                        name: "Team MEG Zcuit",
+                        students: "Unnamed Team Members",
+                        status: "4th Place",
+                        prize: "N/A",
+                        image: "https://via.placeholder.com/400x300?text=Shaastra+2025"
+                    }
+                    ]
+                }
+                }
+            ],
+            2025: [
+                {
+                id: "robocon-2025",
+                name: "DD Robocon India 2025",
+                date: "March 5, 2025",
+                position: "Participated",
+                details: {
+                    teams: [
+                    {
+                        name: "Team Robotics and Automation",
+                        students: "Unnamed Team Members",
+                        status: "Shortlisted for Round 1",
+                        prize: "N/A",
+                        image: "https://via.placeholder.com/400x300?text=Robocon+2025"
+                    }
+                    ]
+                }
+                },
+                {
+                id: "sakthi-hackathon-2025",
+                 name: "Sakthi Hackathon",
+                date: "August 2025",
+                position: "Participated",   // “Participation category”
+                details: {
+                    teams: [
+                    {
+                    name: "Team Mechatronics",
+                    students:
+                    "ANUSANTH L (7376241MZ102), RENESH R (7376241MZ140), VEKASINI K (7376241MZ156), SIBI M (7376241MZ148), VISHWA G S (7376241MZ158), DHARRENYA S A (7376241MZ110), BHAVANA SRI (7376241AL112), LAKSHEN V (7376241MZ154)",
+                    status: "Participation",
+                    prize: "N/A",
+                    image: "https://via.placeholder.com/400x300?text=Sakthi+Hackathon+2025"
+                }
+                ]
+                }
+                },
+                {
+                id: "janatics-automation-2025",
+                name: "Janatics Automation",
+                date: "August 2025",
+                position: "Participated",
+                details: {
+                    teams: [
+                    {
+                    name: "Team Mechatronics",
+                    students:
+                    "PRANAV KUMAR T (7376241MZ135), TARUN BENEDICT M (7376241MZ152), HARISH M (7376241MZ118), MANO BHARATHI E (7376241MZ126), MATHAN LAL V G (7376241MZ128), VISHNU PRANAV A (7376241MZ101), ANUSANTH L (7376241MZ102), VAISHAK V (7376241MZ155), BARANEDHARAN K (7376241MZ106), R K SIDTHARTH (7376241MZ136), SIVAPRASANTH T (7376241MZ149), JAGAJITH S (7376241CS213), BARATH B (7376241MZ107), V LAKSHEN (7376241MZ154), MAGATHI M (7376221EI124), PRASANTH M (7376221EI133), UMESH A (7376221EI155)",
+                    status: "Participation",
+                    prize: "N/A",
+                    image: "https://via.placeholder.com/400x300?text=Janatics+Automation+2025"
+                }
+                ]
+                }
+                },
+                {
+                id: "matlab-minidrone-2025",
+                name: "MATLAB Minidrone",
+                date: "August 2025",
+                position: "Participated",
+                details: {
+                    teams: [
+                    {
+                    name: "Team Mechatronics",
+                    students:
+                    "ANUSANTH L (7376241MZ102), RENESH R (7376241MZ140), VEKASINI K (7376241MZ156), HARI PRASATH M (7376231MZ112), PRAVEEN S (7376231MZ133), TARUN BENEDICT M (7376241MZ152), PRANAV KUMAR T (7376241MZ135), WILFER PAULRAJ R (7376241MZ159), VAISHAK V (7376241MZ155), R K SIDTHARTH (7376241MZ136), BARATH B (7376241MZ107), SANTHOSH KUMAR S (7376241MZ145)",
+                    status: "Participation",
+                    prize: "N/A",
+                    image: "https://via.placeholder.com/400x300?text=MATLAB+Minidrone+2025"
+                }
+                ]
+                }
+                },
+                {
+  id: "aakruthi-2025",
+  name: "Aakruthi",
+  date: "August 2025",
+  position: "Participated",
+  details: {
+    teams: [
+      {
+        name: "Team Mechatronics",
+        students:
+          "VISHNU PRANAV A (7376241MZ101), MANO BHARATHI E (7376241MZ126), MATHAN LAL V G (7376241MZ128), VAISHAK V (7376241MZ155), RENESH R (7376241MZ140), SIBI M (7376241MZ148), BARATH B (7376241MZ107), R K SIDTHARTH (7376241MZ136), BARANEDHARAN K (7376241MZ106), SIVAPRASANTH T (7376241MZ149), HARISH M (7376241MZ118), WILFER PAULRAJ R (7376241MZ159), TARUN BENEDICT M (7376241MZ152), PRANAV KUMAR T (7376241MZ135), PRASANTH M (7376221EI133)",
+        status: "Participation",
+        prize: "N/A",
+        image: "https://via.placeholder.com/400x300?text=Aakruthi+2025"
+      }
+    ]
+  }
+},
+{
+  id: "nidar-2025",
+  name: "NIDAR",
+  date: "August 2025",
+  image: "./Assets/nidar_image.jpg",
+  position: "Participated",
+  details: {
+    teams: [
+      {
+        name: "Team Mechatronics",
+        students:
+          "A VISHNU PRANAV (7376241MZ101), ANUSANTH L (7376241MZ102), BARATH B (7376241MZ107), DHARRENYA S A (7376241MZ110), MANO BHARATHI E (7376241MZ126), MATHAN LAL V G (7376241MZ128), PRANAV KUMAR T (7376241MZ135), RENESH R (7376241MZ140), SIBI M (7376241MZ148), SIVAPRASANTH T (7376241MZ149), TARUN BENEDICT M (7376241MZ152), V LAKSHEN (7376241MZ154), VAISHAK V (7376241MZ155), VEKASINI K (7376241MZ156), VISHWA G S (7376241MZ158), WILFER PAULRAJ R (7376241MZ159), GIRI PRASATH P (7376231MC502), VIKASH S R (7376241EI159), ASWIN ANNAMALAI S (7376231EI105), ASWIN M (7376231EI106), JEEVA C (7376231EI119), SAMYUKTHAA M (7376231EI140), SRI DHARSAN K (7376231EI147), YASHWENTH RAJ G (7376231EC333), JAGAJITH S (7376241CS213), RUBASREE K (7376242BT183), DHARSHINI S (7376232AD130), JEYALAKSHMI M (7376232AD165), MADUMITHA G (7376232AD188)",
+        status: "Participation",
+        prize: "N/A",
+      }
+    ]
+  }
+},
+{
+  id: "world-skill-2025",
+  name: "World Skill",
+  date: "August 2025",
+  position: "Participated",
+  details: {
+    teams: [
+      {
+        name: "Team Mechatronics",
+        students:
+          "VEKASINI K (7376241MZ156), RENESH R (7376241MZ140), ANUSANTH L (7376241MZ102), DANIEL S (7376221MC110), PRANAV KUMAR T (7376241MZ135), WILFER PAULRAJ R (7376241MZ159), VAISHAK V (7376241MZ155), MATHAN LAL V G (7376241MZ128), TARUN BENEDICT M (7376241MZ152), BARATH B (7376241MZ107), BARANEDHARAN K (7376241MZ106), R K SIDTHARTH (7376241MZ136), MAHALAKSHMI K (7376241MZ125), DHARSHINI M (7376241MZ111)",
+        status: "Participation",
+        prize: "N/A",
+        image: "https://via.placeholder.com/400x300?text=World+Skill+2025"
+      }
+    ]
+  }
+},
+                {
+                id: "pragyan-cube-2025",
+                name: "Pragyan Cube Open 2025",
+                date: "February 22-23, 2025",
+                position: "Runner-up",
+                details: {
+                    teams: [
+                    {
+                        name: "Team Robotics and Automation",
+                        students: "Dharshini S (7376232AD130)",
+                        status: "2nd Prize - Fastest Female Cuber",
+                        prize: "Award by WCA",
+                        image: "https://via.placeholder.com/400x300?text=Pragyan+Cube+2025"
+                    }
+                    ]
+                }
+                },
+                {
+                id: "kurukshetra-2025",
+                name: "Kurukshetra 2025",
+                date: "February 23, 2025",
+                position: "Runner-up",
+                details: {
+                    teams: [
+                    {
+                        name: "Team Robotics and Automation",
+                        students: "Mohan Prasanth N (7376231EE137), Bharanidharan S (7376231EE109), Keerthivasan J (7376231EC189), Pugalenthi G (7376221MC133)",
+                        status: "2nd Place - Robo Soccer & Robo Race",
+                        prize: "Cash Prizes",
+                        image: "https://via.placeholder.com/400x300?text=Kurukshetra+2025"
+                    }
+                    ]
+                }
+                },
+                {
+                id: "ojass-2025",
+                name: "Ojass 25",
+                date: "February 21, 2025",
+                position: "Winner & Runner-up",
+                details: {
+                    teams: [
+                    {
+                        name: "Team E-Groots",
+                        students: "Unnamed Team Members",
+                        status: "1st Place - Trace Bot Challenge",
+                        prize: "Cash Prize",
+                        image: "https://via.placeholder.com/400x300?text=Ojass+25"
+                    },
+                    {
+                        name: "Team E-Groots",
+                        students: "Unnamed Team Members",
+                        status: "1st Place - Startup Ideathon",
+                        prize: "Cash Prize",
+                        image: "https://via.placeholder.com/400x300?text=Ojass+25"
+                    },
+                    {
+                        name: "Team E-Groots",
+                        students: "Unnamed Team Members",
+                        status: "2nd Place - Maze Marathon",
+                        prize: "Cash Prize",
+                        image: "https://via.placeholder.com/400x300?text=Ojass+25"
+                    },
+                    {
+                        name: "Team E-Groots",
+                        students: "Unnamed Team Members",
+                        status: "3rd Place - Maze Marathon",
+                        prize: "Cash Prize",
+                        image: "https://via.placeholder.com/400x300?text=Ojass+25"
+                    }
+                    ]
+                }
+                },
+                {
+                id: "petrichor-2025",
+                name: "PETRICHOR 2025",
+                date: "February 10, 2025",
+                position: "Winner & Third Place",
+                details: {
+                    teams: [
+                    {
+                        name: "Team Robotics and Automation",
+                        students: "Unnamed Team Members",
+                        status: "1st Place",
+                        prize: "N/A",
+                        image: "https://via.placeholder.com/400x300?text=PETRICHOR+2025"
+                    },
+                    {
+                        name: "Team Robotics and Automation",
+                        students: "Unnamed Team Members",
+                        status: "3rd Place",
+                        prize: "N/A",
+                        image: "https://via.placeholder.com/400x300?text=PETRICHOR+2025"
+                    }
+                    ]
+                }
+                },
+                {
+                id: "shaastra-roborun-2025",
+                name: "Shaastra RoboRun 2025",
+                date: "February 10, 2025",
+                position: "Winner",
+                details: {
+                    teams: [
+                    {
+                        name: "Team E-Groots",
+                        students: "Unnamed Team Members",
+                        status: "1st Place",
+                        prize: "₹30,000 Cash Prize",
+                        image: "https://via.placeholder.com/400x300?text=Shaastra+RoboRun+2025"
+                    }
+                    ]
+                }
+                },
+                {
+                id: "quantum-robot-2025",
+                name: "Quantum Robot Version 1.0 Development",
+                date: "February 10, 2025",
+                position: "Participated",
+                details: {
+                    teams: [
+                    {
+                        name: "Team Robotics and Automation",
+                        students: "Unnamed Team Members",
+                        status: "Product Development",
+                        prize: "N/A",
+                        image: "https://via.placeholder.com/400x300?text=Quantum+Robot+2025"
+                    }
+                    ]
+                }
+                }
+            ]
+            };
+
+        function loadAchievements() {
+            const selectedYear = document.getElementById('yearDropdown').value;
+            const cardsContainer = document.getElementById('cardsContainer');
+            const loading = document.getElementById('loading');
+            const statsSection = document.getElementById('statsSection');
+           
+            if (!selectedYear) {
+                cardsContainer.classList.remove('show');
+                statsSection.classList.remove('show');
+                return;
+            }
+           
+            // Show loading
+            loading.style.display = 'block';
+            cardsContainer.classList.remove('show');
+            statsSection.classList.remove('show');
+           
+            // Simulate loading delay
+            setTimeout(() => {
+                loading.style.display = 'none';
+                displayAchievements(selectedYear);
+                displayStats(selectedYear);
+            }, 500);
+        }
+
+        function displayStats(year) {
+            const events = achievementsData[year] || [];
+            const statsGrid = document.getElementById('statsGrid');
+            const statsSection = document.getElementById('statsSection');
+           
+            const totalEvents = events.length;
+            const totalTeams = events.reduce((sum, event) => sum + event.details.teams.length, 0);
+            const totalStudents = events.reduce((sum, event) => {
+                return sum + event.details.teams.reduce((teamSum, team) => teamSum + (team.students ? team.students.split(', ').length : 0), 0);
+            }, 0);
+           
+            statsGrid.innerHTML = `
+                <div class="stat-item">
+                    <div class="stat-number">${totalEvents}</div>
+                    <div class="stat-label">Total Events</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number">${totalTeams}</div>
+                    <div class="stat-label">Teams Participated</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number">${totalStudents}</div>
+                    <div class="stat-label">Students Involved</div>
+                </div>
+            `;
+           
+            statsSection.classList.add('show');
+        }
+
+        function displayAchievements(year) {
+            const cardsContainer = document.getElementById('cardsContainer');
+            const events = achievementsData[year] || [];
+           
+            cardsContainer.innerHTML = '';
+           
+            events.forEach(event => {
+                const card = document.createElement('div');
+                card.className = 'event-card';
+                card.onclick = () => openModal(event.id);
+                card.innerHTML = `
+                    <div class="event-name">${event.name}</div>
+                    <div class="event-date">${event.date}</div>
+                    <div class="event-position">${event.position}</div>
+                `;
+                cardsContainer.appendChild(card);
+            });
+           
+            cardsContainer.classList.add('show');
+        }
+
+       function openModal(eventId) {
+    // Find the event data
+    let eventData;
+    Object.values(achievementsData).forEach(events => {
+        const found = events.find(e => e.id === eventId);
+        if (found) eventData = found;
+    });
+
+    if (!eventData) return;
+
+    // Create modal dynamically
+    const existingModal = document.getElementById(`${eventId}-modal`);
+    if (existingModal) {
+        existingModal.style.display = 'block';
+        document.body.style.overflow = 'hidden';
+        return;
+    }
+
+    const modal = document.createElement('div');
+    modal.id = `${eventId}-modal`;
+    modal.className = 'modal';
+    modal.innerHTML = `
+        <div class="modal-content">
+            <div class="modal-header">
+                <span class="close" onclick="closeModal('${eventId}-modal')">&times;</span>
+                <h2 class="modal-title">${eventData.name}</h2>
+            </div>
+            <div class="modal-body">
+                ${eventData.image ? `<img class="team-image" src="${eventData.image}" alt="${eventData.name} Image" style="margin-bottom:20px; max-width:100%;">` : ''}
+                <h4>Event Details</h4>
+                <p>Date: ${eventData.date}<br>Location: ${eventData.location || 'N/A'}</p>
+                       
+                <h4>Participating Teams</h4>
+                <div class="team-list">
+                    ${eventData.details.teams.map(team => `
+                        <div class="team-item">
+                            <div class="team-name">${team.name}</div>
+                            <div class="team-students">Students: ${team.students || 'Unnamed Team Members'}</div>
+                            <div class="team-status">Status: ${team.status}</div>
+                            <div class="team-prize">Prize: ${team.prize || 'N/A'}</div>
+                        </div>
+                    `).join('')}
+                </div>
+            </div>
+        </div>
+    `;
+    document.body.appendChild(modal);
+    modal.style.display = 'block';
+    document.body.style.overflow = 'hidden';
+}
+        function closeModal(modalId) {
+            const modal = document.getElementById(modalId);
+            if (modal) {
+                modal.style.display = 'none';
+                document.body.style.overflow = 'auto';
+            }
+        }
+
+        // Close modal when clicking outside
+        window.addEventListener('click', function(event) {
+            if (event.target.classList.contains('modal')) {
+                event.target.style.display = 'none';
+                document.body.style.overflow = 'auto';
+            }
+        });
+
+        // Escape key to close modal
+        document.addEventListener('keydown', function(event) {
+            if (event.key === 'Escape') {
+                document.querySelectorAll('.modal').forEach(modal => {
+                    modal.style.display = 'none';
+                });
+                document.body.style.overflow = 'auto';
+            }
+        });
+
+        // Add smooth scrolling
+        document.addEventListener('DOMContentLoaded', function() {
+            const yearDropdown = document.getElementById('yearDropdown');
+            yearDropdown.value = '2025'; // Set default value to 2025
+            loadAchievements(); // Load 2025 data on page load
+
+            yearDropdown.addEventListener('change', function() {
+                if (this.value) {
+                    setTimeout(() => {
+                        document.getElementById('statsSection').scrollIntoView({
+                            behavior: 'smooth',
+                            block: 'start'
+                        });
+                    }, 600);
+                }
+            });
+        });
+    </script>
+</body>
+</html>
